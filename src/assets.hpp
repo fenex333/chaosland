@@ -1,0 +1,73 @@
+#ifndef ASSETS_H
+#define ASSETS_H
+
+#include <raylib.h>
+
+struct Assets {
+    Font font;
+    Texture2D alter_attack;
+    Texture2D alter_cost;
+    Texture2D alter_health;
+    Texture2D alter_mana;
+    Texture2D alter_spell_power;
+    Texture2D astral;
+    Texture2D bishop_black;
+    Texture2D bishop_white;
+    Texture2D bleed;
+    Texture2D board;
+    Texture2D chained;
+    Texture2D copy_to;
+    Texture2D deck;
+    Texture2D deficient;
+    Texture2D destroy;
+    Texture2D disarmed;
+    Texture2D divine;
+    Texture2D draw_card;
+    Texture2D elusive;
+    Texture2D enemy;
+    Texture2D fatique;
+    Texture2D friendly;
+    Texture2D gain;
+    Texture2D graveyard;
+    Texture2D hand;
+    Texture2D immune;
+    Texture2D king_black;
+    Texture2D king_white;
+    Texture2D knight_black;
+    Texture2D knight_white;
+    Texture2D lifesteal;
+    Texture2D move_to;
+    Texture2D on_attack;
+    Texture2D on_damage_received;
+    Texture2D on_death;
+    Texture2D on_enchant_acquire;
+    Texture2D on_game_start;
+    Texture2D on_move;
+    Texture2D on_spawn;
+    Texture2D on_turn_begin;
+    Texture2D on_turn_end;
+    Texture2D poisonous;
+    Texture2D queen_black;
+    Texture2D queen_white;
+    Texture2D reborn;
+    Texture2D reduce;
+    Texture2D remove_curses;
+    Texture2D remove_enchants;
+    Texture2D rook_black;
+    Texture2D rook_white;
+    Texture2D pawn_black;
+    Texture2D pawn_white;
+    Texture2D silenced;
+    Texture2D stealth;
+    Texture2D stunned;
+    Texture2D swap;
+    Texture2D this_card;
+    Texture2D twinfire;
+    Texture2D twinmove;
+    Texture2D twinspell;
+    Texture2D vulnerable;
+    Texture2D weakened;
+    Texture2D card_back;
+};
+
+#endif

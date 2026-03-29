@@ -1,0 +1,26 @@
+Chaosland is an open source hearthstone-like game that has highly
+competitive rules & rating system. It also uses square board & cards
+are procedurally generated.
+
+
+
+Project Goals
+
+* no captcha or email to register
+* do not connect to any external services
+* fully static binary with zero runtime dependencies
+* fully autonomous server with zero human/admin interactions
+* ability to handle 10000+ users simultaneously without significant delays
+* ability to work for years without restart and not leak memory
+* have all runtime errors handled (zero fatal runtime errors that lead to crash)
+* validate all user data to prevent hacking & cheating
+
+
+
+Setup
+
+* install gcc & make
+* modify config.env as needed
+* run 'make' inside project directory
+* you get chaosland-client & chaosland-server executables
+* chaosland-server takes config path as first argument

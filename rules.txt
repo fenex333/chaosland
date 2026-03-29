@@ -1,0 +1,80 @@
+first, players select their king initial location
+every turn, at any point, players must select (draw) 1 card from a random sample of 100 procedurally generated cards (deck)
+after 30 draws, drawing is not possible and player's king will start accumulating fatique damage
+at any point in their turn, players can ban a card, that both players can no longer choose from the deck, up to a maximum of 5 per player
+player can duplicate any card from the deck, but only once per card
+player going second has higher king health to compensate for first-turn advantage
+hands & decks of the opponent are visible to both players
+randomness does not exist in the game (except for deck & enchantment sampling)
+both players have their own individual total turn timers
+timer ticks on player's turn and stops on opponent's turn
+if timer's count reaches 0, player loses the game
+the initial amount of time allocated for each player is the average of values chosen by both players before start of the game
+initial decks are the same for both players, but they are not shared, card triggers apply to individual decks
+board consists of an 8x8 squares grid
+some squares (randomly chosen) contain enchantments (randomly chosen) that get applied to a creature when is steps on such square
+enchantments stay with the minion after it leaves the square, minion can have more than one enchantments
+enchantment cells can only be used N times (random N per each square), they become normal cells after being used
+spawning directly on enchant cell does nothing
+a single square cannot be occupied by more than one creature at the same time
+when a creature is played fom hand, player must choose an empty square to put it on
+every creature has a predefined property representing pattern of its movement/attack (rook/bishop/knight/queen)
+once per turn, creature can move on a different empty square, in a pattern governed by his chess piece
+creature can only attack targets that are located on squares it can move to
+creature can move and/or attack on the same turn, they are handled independently
+creature cannot pass though or attack a piece that is blocking his passage
+player loses if his king is destroyed or by running out of time or by resignation
+summoned creatures spawn in sequence, at first available location, starting at 0,0
+board can fit a maximum of 64 creatures, while deck & hand slots have no size limits
+spells, secrets, locations, quests, weapons and hero powers do not exist
+enchantments & curses get removed and hp/attack get restored after moving from board to other collections
+class, minion type, spell school and rarity do not exist
+spell power affects following spell actions: health gain/reduce, attack gain/reduce, cost gain/reduce, bleed damage, reborn health, enchants & curses turns
+spell power automatically increases +1 every 6 half-turns
+king always moves like a chess king
+card triggers are only activated when card is on board
+enchantments & curses that are added by spells only last X turns
+while enchantments acquired on board last forever
+on_spawn is not triggered when summoned
+when hand is full, drawing a card discards left-most card in the hand
+
+
+
+First phase
+
+...
+
+Second phase
+
+Game is played on an 8x8 board, where cards fight each other. Both players
+start with a deck of 27 cards each, 2 mana and 3 cards in hand. Each turn,
+one card is drawn, max mana is increased by 1 (max 10) and mana is restored.
+Player can place a card on the board, by spending mana equal to card's cost
+(number at the top-left corner of the card), if they have enough. Player must
+choose an empty board position where that card will be placed. He can do so by
+clicking on the card in hand and then clicking on the board position.
+Player can end his turn whenever he wishes.
+
+[gif showing card spawn]
+
+By default, cards on board can attack another card once per turn and move to
+another position once per turn. Player can move/attack with multiple cards
+on the same turn. Cards move and attack in a pattern governed by their chess
+piece (King, Queen, Rook, bishop, Knight). A card cannot attack another card
+if its passage is blocked by another card (does no apply for Knights). Whenever
+a card attacks a target, it deals damage to the target's health (number at the
+bottom-right corner of the card), the damage equals to the card's attack
+(number at the bottom-left corner of the card). At the same time, target
+deals back-damage to the attacker's health, that equals to the target's
+attack.
+
+[gif showing card attack & move]
+
+Along with player-placed cards, there are two kings on board, friendly king
+end enemy king. Destroying enemy king wins the game for the other player.
+A king has starting health of 30 for the player that goes first, the king
+of the other player has 40 health. This is done to compensate for first
+turn advantage. King's move pattern is the same as chess king. Kings are
+permanently elusive of any spells.
+
+If a card is attempted to be drawn from an empty deck
